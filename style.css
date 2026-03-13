@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas Neue:weight@400;600;800&display=swap');
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #120008, #050007 70%);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* 🔴 NEON GRID FLOOR */
+body::before {
+  content: "";
+  position: fixed;
+  bottom: -20%;
+  left: 50%;
+  width: 200%;
+  height: 80%;
+  transform: translateX(-50%) rotateX(70deg);
+  background:
+    linear-gradient(transparent 90%, rgba(255,0,70,0.3)),
+    linear-gradient(90deg, transparent 90%, rgba(255,0,70,0.3));
+  background-size: 50px 50px;
+  z-index: -1;
+  filter: blur(1px);
+}
+
+/* 🔴 ENERGY ORBS */
+body::after {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255,0,70,0.25), transparent 70%);
+  top: -200px;
+  right: -200px;
+  z-index: -1;
+  filter: blur(60px);
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(5, 0, 7, 0.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 0, 70, 0.3);
+  z-index: 1000;
+}
+
+.navbar ul {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 1rem;
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.navbar a::after {
+  content: "";
+  width: 0;
+  height: 2px;
+  background: #ff0046;
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  transition: 0.3s;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  padding-top: 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+/* 🔴 HOLOGRAM RING */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255,0,70,0.6);
+  animation: spin 18s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+.profile-pic {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff0046;
+  box-shadow:
+    0 0 25px rgba(255,0,70,0.9),
+    0 0 80px rgba(255,0,70,0.4);
+  z-index: 1;
+}
+
+/* SCANLINE EFFECT */
+.profile-pic::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 6px;
+  background: rgba(255,0,70,0.6);
+  animation: scan 2.5s linear infinite;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 180px; }
+}
+
+.hero h1 {
+  margin-top: 1.8rem;
+  font-size: 2.8rem;
+  text-shadow: 0 0 20px rgba(255,0,70,0.8);
+}
+
+.hero span {
+  color: #ff0046;
+}
+
+.hero p {
+  opacity: 0.8;
+  letter-spacing: 1px;
+}
+
+/* SECTIONS */
+.section {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #ff0046;
+  margin-bottom: 3rem;
+}
+
+/* PROJECTS */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem;
+}
+
+.project-card {
+  position: relative;
+  padding: 2.5rem;
+  background: linear-gradient(145deg, rgba(255,0,70,0.08), rgba(0,0,0,0.6));
+  border: 1px solid rgba(255,0,70,0.4);
+  clip-path: polygon(0 0, 95% 0, 100% 12%, 100% 100%, 5% 100%, 0 88%);
+  transition: 0.5s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 30px 80px rgba(255,0,70,0.5);
+}
+
+/* ENERGY LINE */
+.project-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ff0046;
+  transition: 0.4s;
+}
+
+.project-card:hover::after {
+  width: 100%;
+}
+
+/* BUTTON */
+.btn {
+  background: transparent;
+  border: 2px solid #ff0046;
+  color: #ff0046;
+  padding: 0.9rem 2.2rem;
+  text-decoration: none;
+  letter-spacing: 2px;
+  margin-top: 1.8rem;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ff0046;
+  color: #000;
+  box-shadow: 0 0 50px rgba(255,0,70,0.8);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid rgba(255,0,70,0.4);
+  opacity: 0.7;
+}
